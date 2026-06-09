@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-electron
+release
+build/icon.iconset
+tools/.cache
+tools/apktool/*.jar
+tools/android/*.jar
+tools/android/*.keystore
+tools/runtime
+*.tsbuildinfo
+*.log
+.DS_Store

@@ -1,0 +1,105 @@
+{
+  "name": "biubiu-channel-tool",
+  "version": "1.0.0",
+  "description": "Biubiu 改渠助手：macOS / Windows 桌面端 APK 批量渠道包生成工具。",
+  "author": "HeBiubiu",
+  "license": "MIT",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"tsc -p tsconfig.node.json --watch\" \"wait-on http://127.0.0.1:5173 dist-electron/main.js && electron .\"",
+    "build": "tsc -p tsconfig.node.json && vite build",
+    "preview": "vite preview",
+    "prepare:tools": "node scripts/prepare-tools.mjs",
+    "package:mac": "npm run prepare:tools && npm run build && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg --arm64 && npm run keep:installers",
+    "package:win": "npm run prepare:tools && npm run build && ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win nsis --x64 && npm run keep:installers",
+    "package:all": "npm run prepare:tools && npm run build && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dmg --arm64 && ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win nsis --x64 && npm run keep:installers",
+    "keep:installers": "node -e \"const fs=require('fs');const path=require('path');const dir='release';if(fs.existsSync(dir)){for(const name of fs.readdirSync(dir)){if(!name.endsWith('.dmg')&&!name.endsWith('.exe'))fs.rmSync(path.join(dir,name),{recursive:true,force:true});}}\"",
+    "lint": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit"
+  },
+  "build": {
+    "appId": "com.biubiu.channel-assistant",
+    "productName": "Biubiu 改渠助手",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns",
+      "extraResources": [
+        {
+          "from": "build/icon.png",
+          "to": "app-icon.png"
+        },
+        {
+          "from": "tools/apktool/apktool.jar",
+          "to": "tools/apktool/apktool.jar"
+        },
+        {
+          "from": "tools/android/apksigner.jar",
+          "to": "tools/android/apksigner.jar"
+        },
+        {
+          "from": "tools/android/debug.keystore",
+          "to": "tools/android/debug.keystore"
+        },
+        {
+          "from": "tools/runtime/mac-arm64",
+          "to": "tools/runtime/mac-arm64"
+        }
+      ],
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "extraResources": [
+        {
+          "from": "build/icon.png",
+          "to": "app-icon.png"
+        },
+        {
+          "from": "tools/apktool/apktool.jar",
+          "to": "tools/apktool/apktool.jar"
+        },
+        {
+          "from": "tools/android/apksigner.jar",
+          "to": "tools/android/apksigner.jar"
+        },
+        {
+          "from": "tools/android/debug.keystore",
+          "to": "tools/android/debug.keystore"
+        },
+        {
+          "from": "tools/runtime/win-x64",
+          "to": "tools/runtime/win-x64"
+        }
+      ],
+      "target": [
+        "nsis"
+      ]
+    },
+    "directories": {
+      "output": "release"
+    }
+  },
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "concurrently": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "vite": "latest",
+    "typescript": "latest",
+    "wait-on": "latest"
+  }
+}
