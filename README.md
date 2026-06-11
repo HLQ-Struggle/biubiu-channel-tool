@@ -7,9 +7,9 @@ Biubiu 改渠助手是一款 macOS / Windows 桌面端 APK 渠道包生成工具
 ## 当前版本
 
 - 版本：`1.0.0`
-- 阶段：`公测版`
+- 阶段：`公开版`
 - 平台：macOS Apple Silicon / arm64、Windows x64
-- 安装包：本地打包产物会输出到 `release/`，公开分发建议上传到 GitHub Releases。
+- 下载：[GitHub Releases](https://github.com/HLQ-Struggle/biubiu-channel-tool/releases/tag/v1.0.0)
 
 ## 核心功能
 
@@ -31,7 +31,9 @@ Biubiu 改渠助手是一款 macOS / Windows 桌面端 APK 渠道包生成工具
 6. 复制粘贴渠道列表，每行一个渠道名。
 7. 点击“开始生成”。
 
-当前包是未签名公测包，首次打开时 macOS 可能提示无法验证开发者。内部验证阶段可以右键应用选择“打开”，或在“系统设置 -> 隐私与安全性”里允许打开。正式对外分发时，需要接入 Apple Developer ID 签名和 notarization。
+### macOS 打开提示
+
+macOS 首次打开从网络下载的应用时，可能会提示无法验证开发者。可以在 Finder 中右键点击 `Biubiu 改渠助手.app`，选择“打开”，或在“系统设置 -> 隐私与安全性”中允许打开。
 
 ## 支持作者
 
@@ -103,7 +105,7 @@ VasDolly 命令行本身也支持对已有 APK 追加渠道、读取渠道、fas
 <meta-data android:name="UMENG_CHANNEL" android:value="渠道名" />
 ```
 
-注意：重打包后的 APK 会使用工具内部 debug keystore 重新签名，适合测试和内部分发。如果需要覆盖安装线上正式包，需要使用原正式签名证书，这会作为后续能力扩展。
+注意：apktool 兼容模式会对 APK 重新打包并使用工具内置 debug keystore 签名，适合调试、测试和渠道验证场景。如果目标 App 对签名有严格要求，请优先使用 VasDolly 快速模式，或使用匹配业务要求的签名流程。
 
 apktool 兼容模式流程：
 
